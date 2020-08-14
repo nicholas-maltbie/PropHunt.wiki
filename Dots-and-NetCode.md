@@ -1,1 +1,0 @@
-Unity's [Data Oriented Technology Stack](https://unity.com/dots) is the core of this project. 
