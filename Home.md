@@ -4,7 +4,7 @@ This is a game made to emulate the [PropHunt](https://steamcommunity.com/sharedf
 
 # Wiki Directory
 
-* Getting Started
+* [Getting Started](https://github.com/nicholas-maltbie/PropHunt/wiki/Getting-Started)
 * Using Dots and NetCode
 * Project Organization
 * Contributing
