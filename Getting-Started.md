@@ -1,10 +1,8 @@
-This project is an attempt to better understand the [Data Oriented Technology Stack](https://unity.com/dots) form Unity and create a fun multiplayer game.
+This project is an attempt to better understand the [Data Oriented Technology Stack](https://unity.com/dots) (DOTS) form Unity and create a fun multiplayer game.
 
 # Overview
 
-This project is made using Unity. Theoretically you could download and run the game but we don't have any releases yet.
-
-In order to run or use the game, you must first setup the proper version of unity and dependencies. In order to to do this, follow the steps in the [Development.md](https://github.com/nicholas-maltbie/PropHunt/blob/master/Development.md) file in the github repo. This describes how to install and setup the correct version of unity and related programs to edit and run the software. 
+This project is made using Unity. Theoretically you could download and run the game but we don't have any releases yet. If you want to know more about DOTS, we wrote up a short [DOTS and NetCode](https://github.com/nicholas-maltbie/PropHunt/wiki/DOTS-and-NetCode) wiki page on the topic. This wiki is designed to introduce someone new to the project and allow them to have a basic idea of how the various parts of the project or [Organized](https://github.com/nicholas-maltbie/PropHunt/wiki/Project-Organization) and how the project works overall. It may also include topics such as downloading the game or running a server in the future. 
 
 # Playing the Game
 
