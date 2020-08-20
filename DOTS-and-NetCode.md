@@ -35,3 +35,14 @@ Another key concept is Ghosts. Ghosts are how Unity synchronizes objects between
 [RPC Commands](https://docs.unity3d.com/Packages/com.unity.netcode@0.0/manual/rpcs.html) are how users send commands to the server. This might be something simple like a command to connect/disconnect. Or something more complex like a game action.
 
 [Prediction](https://docs.unity3d.com/Packages/com.unity.netcode@0.0/manual/prediction.html) is how the server and client synchronize the locations while sending less data and presenting the best guess of where something will be. This works great for something like a ball rolling down a hill. The client can predict the location as it's relatively easy to guess. Something like a player controlled vehicle may not work as well for this client side prediction. 
+
+# Sample Projects
+
+Learning by example can be very powerful. This project may be a bit complicated to understand at first glance. The [Project Organization](https://github.com/nicholas-maltbie/PropHunt/wiki/Project-Organization) and [DOTS Systems](https://github.com/nicholas-maltbie/PropHunt/wiki/DOTS-Systems) pages should help demystify these but Unity also has a set of example projects to help learn dots.
+
+* [DOTS Entity Component System Samples](https://github.com/Unity-Technologies/EntityComponentSystemSamples) from Unity Technologies. This source is probably the best for general knowledge as it has lots of sample code to better understand DOTS for physics and single player. 
+* [DOTS multiplayer samples](https://github.com/Unity-Technologies/multiplayer) form Unity. These multiplayer samples are very good to understand some of the basic NetCode concepts and how they work by example. 
+* [DOTS training samples](https://github.com/Unity-Technologies/DOTS-training-samples) from Unity Technologies.
+* [DOTS sample multiplayer game](https://github.com/Unity-Technologies/DOTSSample) from Unity Technologies.
+* [DOTS resource list](https://unity3d.com/how-to/DOTS-resource-list) from Unity.
+* [DOTS Intro](https://docs.unity3d.com/Packages/com.unity.tiny@0.16/manual/intro-for-unity-developers.html) from unity.
