@@ -6,12 +6,6 @@ This is a game made to emulate the [PropHunt](https://steamcommunity.com/sharedf
 
 * [Getting Started](https://github.com/nicholas-maltbie/PropHunt/wiki/Getting-Started)
 * [Using Dots and NetCode](https://github.com/nicholas-maltbie/PropHunt/wiki/DOTS-and-NetCode)
-* Project Organization
-* Contributing
-
-# Implemented Systems
-
-* Camera Follower
-* Kinematic Character Controller
-* Network Join and Leave
-* Menu System
+* [Project Organization](https://github.com/nicholas-maltbie/PropHunt/wiki/Project-Organization)
+* [Contributing](https://github.com/nicholas-maltbie/PropHunt/wiki/Contributing)
+* [DOTS Systems](https://github.com/nicholas-maltbie/PropHunt/wiki/DOTS-Systems)
