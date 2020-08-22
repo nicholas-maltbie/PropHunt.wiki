@@ -2,6 +2,14 @@ The data oriented technology stack has a design concept referred to as Systems. 
 
 Instead of listing each system in the project (might be a bit difficult to understand), this will be a list of features and then reference the systems that the use and what they do.
 
+## Table of Contents  
+- [Camera Follower](#camera-follower)
+- [Kinematic Character Controller](#kinematic-character-controller)
+- [Human Input System](#human-input-system)
+- [Network Join and Leave](#network-join-and-leave)
+- [Menu System](#menu-system)
+
+
 ## Camera Follower
 
 The camera follower is a hybric ECS component. There is no camera in ECS so we move the 'main camera' before each frame to match the current player position. This uses the [CameraFollowSystem](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Scripts/Client/Systems/CameraFollowSystem.cs) to move the camera to follow the current player object. The [PlayerView](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Scripts/Mixed/Components/PlayerViewComponentData.cs) component measures where the player is currently looking and is updated using the [PlayerRotationSystem](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Scripts/Mixed/Systems/PlayerRotationSystem.cs)
