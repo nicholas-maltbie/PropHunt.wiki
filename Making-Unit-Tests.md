@@ -1,0 +1,136 @@
+We are using Unit tests in this project to ensure that the code performs as expected. Unit Tests in Unity3D are tests called `EditMode` tests. They are run while the program is in Editor mode (so not executing a live game). This is great for testing simple features concerning how the game is performing. If you want to read more about EditMode tests, see [Unity's Edit Mode vs. Play Mode](https://docs.unity3d.com/Packages/com.unity.test-framework@1.0/manual/edit-mode-vs-play-mode-tests.html) article in their testing manual.
+
+# Creating a Test
+
+In order to create a test, you must first create a file under the proper assembly. The assembly this project is using for EditMode tests is located at [Assets/Tests/EditModeTests/EditModeTests.asmdef](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Tests/EditModeTests/EditModeTests.asmdef). Any files created under the directory [Assets/Tests/EditModeTests](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Tests/EditModeTests) will be included in the edit mode tests. 
+
+In order to create a new test, simply create a new C# script under this directory. In order to make this slightly easier to test ECS modules, there is a [ECSTestFixture](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Tests/Utils/ECSTestsFixture.cs) class from Unity to test these modules. Simply have your test class inherit from ECSTestFixture and add the decorator of `[TestFixture]` so the compiler knows this is a test fixture. 
+
+An example test class with a setup, tear down, and example method is shown below
+```C#
+namespace PropHunt.Tests
+{
+    [TestFixture]
+    public class ExampleTestClass : ECSTestsFixture
+    {
+        /// <summary>
+        /// This method has the [SetUp] decorator, it will be run 
+        /// before each test execution. Use this to setup common values for tests.
+        /// </summary>
+        [SetUp]
+        public override void Setup()
+        {
+
+        }
+
+        /// <summary>
+        /// This method has the [TearDown] decorator, it will be run 
+        /// after each test execution. Use this to reset common values 
+        /// between and after tests tests.
+        /// </summary>
+        [TearDown]
+        public override void TearDown()
+        {
+
+        }
+
+        /// <summary>
+        /// This method has the [Test] decorator, it will be run whenever
+        /// this unit tests are executed for this group.
+        /// </summary>
+        [Test]
+        public void TestValueTrue()
+        {
+            Assert.IsTrue(true);
+        }
+    }
+}
+```
+
+# Writing Test Cases
+
+This project utilizes the Moq Library to help with writing Unit Tests. If you want an example of how to write test cases and utilizing Moq and the ECS Test Fixture, look at the [CameraFollowSystemTests](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Tests/EditModeTests/Client/CameraFollowSystemTests.cs) class. We will look into the `CameraFollowSystem_MultipleTarget` method within the [CameraFollowSystemTests](https://github.com/nicholas-maltbie/PropHunt/blob/master/Assets/Tests/EditModeTests/Client/CameraFollowSystemTests.cs) class as an example test case.
+
+There is a SetUp method that will first create the cameraFollow and ensure that a main camera exists.
+
+```C#
+/// <summary>
+/// Ensure that the camera follow system will follow a moving object
+/// </summary>
+[Test]
+public void CameraFollowSystem_MultipleTarget()
+{
+    // Create target entity1
+    var cameraTarget1 = this.CreateTargetEntity();
+    var cameraTarget2 = this.CreateTargetEntity();
+
+    int playerId = 1;
+    int notPlayerId = playerId - 1;
+    this.CreateNetworkSingletons(playerId);
+
+    Vector3 pos1 = new Vector3(1, 1, 1);
+    Vector3 pos2 = new Vector3(-1, -1, -1);
+
+    m_Manager.SetComponentData(cameraTarget1, new Translation {Value = pos1});
+    m_Manager.SetComponentData(cameraTarget2, new Translation {Value = pos2});
+
+    m_Manager.SetComponentData(cameraTarget1, new PlayerId {playerId = playerId});
+    m_Manager.SetComponentData(cameraTarget2, new PlayerId {playerId = notPlayerId});
+    
+    // Ensure that camera moved to follow target 1
+    this.cameraFollow.Update();
+    this.AssertCameraTransform(pos1, CameraFollowSystemTests.StartingRotation);
+
+    // Change target camera
+    m_Manager.SetComponentData(cameraTarget1, new PlayerId {playerId = notPlayerId});
+    m_Manager.SetComponentData(cameraTarget2, new PlayerId {playerId = playerId});
+
+    // Ensure that camera moved to follow target 2
+    this.cameraFollow.Update();
+    this.AssertCameraTransform(pos2, CameraFollowSystemTests.StartingRotation);
+}
+```
+This test will create two target entities using the `base.m_Manager` to spawn and set the component data of these two targets.
+After the targets have been created, the `Update` method on the `cameraFollow` Component system is invoked.
+Then the position of the main camera is compared with the new target positions using the `this.AssertCameraTransform` method (compares the position of the main camera and the given positions).
+
+The main parts of this method are
+1. setting up the entities and systems.
+2. Invoking the update method on the system.
+3. Assert that the method functioned as intended.
+
+The `base.m_Manager` is of type EntityManager. This class's documentation can be found [here](https://docs.unity3d.com/Packages/com.unity.entities@0.14/manual/index.html) on the unity docs. This entity manager can create entities, systems, and get/set components of entities. Use this along with asserts to verify that your test is functioning properly.
+
+# Verify Test Coverage
+
+We are attempting to reach full code coverage with unit tests. In order to check your code coverage, use the `CodeCoverage` module. You can do this by either using the TestRunner and CodeCoverage modules ([documentation link](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@0.2/manual/CoverageTestRunner.html)) or by using the batch mode command. I recommend the command as it will align with how the performance check with the PR will evaluate your code coverage. 
+
+Here is the format of the command to test your code coverage and generate a HTML report
+```bash
+Unity.exe \
+    -batchmode \
+    -projectPath ~/projects/PropHunt \
+    -runTests \
+    -testPlatform editmode \
+    -testResults ~/projects/PropHunt/CodeCoverage/editmode-results.xml \
+    -enableCodeCoverage \
+    -coverageResultsPath ~/projects/PropHunt/CodeCoverage \
+    -coverageOptions "generateHtmlReport;generateBadgeReport;assemblyFilters:-PropHunt.Test*,-EditModeTests,-Assembly*;pathFilters:-*/Assets/Scripts/*Generated/*"
+```
+
+The equivalent in powershell for windows
+```powershell
+Unity.exe `
+    -batchmode `
+    -projectPath ~\Projects\PropHunt `
+    -runTests `
+    -testPlatform editmode `
+    -testResults ~\Projects\PropHunt\CodeCoverage\editmode-results.xml `
+    -enableCodeCoverage `
+    -coverageResultsPath ~\Projects\PropHunt\CodeCoverage `
+    -coverageOptions "generateHtmlReport;generateBadgeReport;assemblyFilters:-PropHunt.Test*,-EditModeTests,-Assembly*;pathFilters:-*/Assets/Scripts/*Generated/*"
+```
+
+You just need to substitue `~\Projects\PropHunt` with the pat to your project and `Unity.exe` with the path to your unity install. To find this check under Unity Hub at the Installs Menu. Click on the vertical three dots at the top right of the correct version of unity, and click show in explorer. It will give you the path to the install of Unity.exe. For example, mine is `D:\Unity\2019.4.0f1\Editor`. 
+
+This will generate a HTML code coverage report that will visually show you what lines of code are and are not covered by your current editmode tests. 
