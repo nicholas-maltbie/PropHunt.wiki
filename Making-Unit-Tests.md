@@ -128,10 +128,10 @@ Unity.exe `
     -testResults ~\Projects\PropHunt\CodeCoverage\editmode-results.xml `
     -enableCodeCoverage `
     -coverageResultsPath ~\Projects\PropHunt\CodeCoverage `
-    -coverageOptions "generateHtmlReport;generateBadgeReport;assemblyFilters:-PropHunt.Test*,-EditModeTests,-Assembly*;pathFilters:-*/Assets/Scripts/*Generated/*"
+    -coverageOptions "generateHtmlReport;generateBadgeReport;assemblyFilters:-PropHunt.Test*,-EditModeTests,-Assembly*;pathFilters:-*/Assets/NetCodeGenerated/*"
 ```
 
-You just need to substitue `~\Projects\PropHunt` with the pat to your project and `Unity.exe` with the path to your unity install. To find this check under Unity Hub at the Installs Menu. Click on the vertical three dots at the top right of the correct version of unity, and click show in explorer. It will give you the path to the install of Unity.exe. For example, mine is `D:\Unity\2019.4.0f1\Editor`. 
+You just need to substitue `~\Projects\PropHunt` with the pat to your project and `Unity.exe` with the path to your unity install. To find this check under Unity Hub at the Installs Menu. Click on the vertical three dots at the top right of the correct version of unity, and click show in explorer. It will give you the path to the install of Unity.exe. For example, mine is `D:\Unity\2020.1.5f1\Editor`. 
 
 This will generate a HTML code coverage report that will visually show you what lines of code are and are not covered by your current editmode tests. 
 This html report will have a summary of all the tests in addition to showing which lines are and are not covered by tests.
