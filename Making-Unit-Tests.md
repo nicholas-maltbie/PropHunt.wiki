@@ -115,7 +115,8 @@ Unity.exe \
     -testResults ~/projects/PropHunt/CodeCoverage/editmode-results.xml \
     -enableCodeCoverage \
     -coverageResultsPath ~/projects/PropHunt/CodeCoverage \
-    -coverageOptions "generateHtmlReport;generateBadgeReport;assemblyFilters:-PropHunt.Test*,-EditModeTests,-Assembly*;pathFilters:-*/Assets/NetCodeGenerated/*"
+	-coverageOptions "generateHtmlReport;generateBadgeReport;assemblyFilters:-Unity.Entities.Tests.*,-Assembly*,-PropHunt.Generated,-PropHunt.Constants*;pathFilters:-*/Assets/NetCodeGenerated/*,-*/Assets/Tests/*"
+
 ```
 
 The equivalent in powershell for windows
