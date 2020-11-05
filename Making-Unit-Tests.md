@@ -101,6 +101,26 @@ The main parts of this method are
 
 The `base.m_Manager` is of type EntityManager. This class's documentation can be found [here](https://docs.unity3d.com/Packages/com.unity.entities@0.14/manual/index.html) on the unity docs. This entity manager can create entities, systems, and get/set components of entities. Use this along with asserts to verify that your test is functioning properly.
 
+# Running Tests
+
+In order to run the editmode tests, Open the test runner window. In order to open the test runner window, click `Window` at the top, then go to `General`, then select `Test Runner`. This path is `Window > General > Test Runner` from the menu at the top of the deck. 
+
+![Path to the test runner as Window > General > Test Runner](http://drive.google.com/uc?export=view&id=1OFUkktSY4DnxCoZmXY0GL7SoIDmBkXXW)
+
+In order to run the editmode tests, select the `EditMode` option from the top of the `Test Runner` window and select the test you with to run from the dropdown menus. You can run the test by selecting `Run Selected` or run all the test by selecting `Run All`.
+
+![Selecting and running some edit mode tests](http://drive.google.com/uc?export=view&id=13hTFl_UGTWkFsvWgs24lpvlD6aemujGo)
+
+## View Code Coverage
+
+To generate code coverage reports, you must first enable code coverage. To enable code coverage under your `Preferences`, open up `Preferences` window by going to `Edit > Preferences`. The edit button is to the right of the `File` button in the top left on the screen. In the `Preferences` menu, go to the `General` panel on the left side and enable the `Enable Code Coverage` option. This may require restarting unity to generate code coverage reports. This will lower the performance but you can disable this when not running tests. 
+
+![Enable Code Coverage panel location and option selection](http://drive.google.com/uc?export=view&id=1HmLmvA-WxZJF7KGbnEsGMM03hG2QRZ9W)
+
+Now whenever you run the tests a code coverage report will be generated under the folder `~/projects/PropHunt/CodeCoverage`.
+
+If you want to edit the code coverage report settings, you can open the code coverage panel. To open the panel go to `Window > General > Code Coverage`. This is right below the `Test Runner` option. This code coverage panel and will let you edit various settings for the reports. The settings by default should be relatively normal.  
+
 # Verify Test Coverage
 
 We are attempting to reach full code coverage with unit tests. In order to check your code coverage, use the `CodeCoverage` module. You can do this by either using the TestRunner and CodeCoverage modules ([documentation link](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@0.2/manual/CoverageTestRunner.html)) or by using the batch mode command. I recommend the command as it will align with how the performance check with the PR will evaluate your code coverage. 
