@@ -143,6 +143,8 @@ The equivalent in powershell for windows
 ```powershell
 Unity.exe `
     -batchmode `
+    -debugCodeOptimization
+    -burst-disable-compilation 
     -projectPath ~\Projects\PropHunt `
     -runTests `
     -testPlatform editmode `
